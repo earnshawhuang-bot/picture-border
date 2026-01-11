@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="极致灵活的照片边框工具，让每一张照片都有完美的呼吸感。">
+  <meta name="theme-color" content="#2563eb">
+
+  <title>Picture Border - 照片边框工具</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%232563eb%22/><rect x=%226%22 y=%226%22 width=%2220%22 height=%2220%22 rx=%222%22 fill=%22white%22 stroke=%22%232563eb%22 stroke-width=%222%22/></svg>">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles/reset.css">
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">B</div>
+        <span class="logo-text">Picture Border</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Control Panel -->
+      <aside class="control-panel">
+        <!-- Upload Section -->
+        <section class="panel-section">
+          <h2 class="section-title">上传图片</h2>
+          <div id="upload-zone" class="upload-zone">
+            <input type="file" id="file-input" accept="image/jpeg,image/png,image/heic,image/webp">
+            <div class="upload-content">
+              <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <p class="upload-text">
+                <strong>点击上传</strong> 或拖拽图片到此处
+              </p>
+              <p class="upload-hint">支持 JPG、PNG、HEIC、WebP</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ratio Section - Only 3 options -->
+        <section class="panel-section">
+          <h2 class="section-title">输出比例</h2>
+          <div class="ratio-grid ratio-grid-simple">
+            <button class="ratio-btn" data-ratio="5:4">
+              <div class="ratio-icon"></div>
+              <span class="ratio-label">5:4</span>
+            </button>
+            <button class="ratio-btn active" data-ratio="1:1">
+              <div class="ratio-icon"></div>
+              <span class="ratio-label">1:1</span>
+            </button>
+            <button class="ratio-btn" data-ratio="16:9">
+              <div class="ratio-icon"></div>
+              <span class="ratio-label">16:9</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Border Section - Simplified: Single breathing slider -->
+        <section class="panel-section">
+          <h2 class="section-title">呼吸感</h2>
+          <div class="breathing-control">
+            <div class="slider-header">
+              <span class="slider-label">边框留白</span>
+              <span id="breathing-value" class="slider-value">适中</span>
+            </div>
+            <input type="range" id="breathing-slider" class="range-slider" min="0" max="100" value="30">
+            <div class="slider-labels">
+              <span>紧凑</span>
+              <span>宽松</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Advanced Section - Collapsible -->
+        <section class="panel-section advanced-section">
+          <button id="toggle-advanced" class="advanced-toggle">
+            <span>高级选项</span>
+            <svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div id="advanced-options" class="advanced-options" style="display: none;">
+            <!-- Color Options -->
+            <div class="advanced-group">
+              <label class="advanced-label">边框颜色</label>
+              <div class="color-options">
+                <button class="color-btn active" data-color="white" title="白色"></button>
+                <button class="color-btn" data-color="black" title="黑色"></button>
+                <button class="color-btn" data-color="gray" title="灰色"></button>
+                <div class="color-picker-wrapper">
+                  <button class="color-picker-btn" title="自定义颜色"></button>
+                  <input type="color" id="custom-color" class="color-picker-input" value="#ffffff">
+                </div>
+              </div>
+            </div>
+            <!-- Manual Border Control -->
+            <div class="advanced-group">
+              <label class="advanced-label">精细调整</label>
+              <div class="border-inputs">
+                <div class="border-input-group">
+                  <label for="border-top">上</label>
+                  <input type="number" id="border-top" class="border-input" value="0" min="0" max="500">
+                </div>
+                <div class="border-input-group">
+                  <label for="border-right">右</label>
+                  <input type="number" id="border-right" class="border-input" value="0" min="0" max="500">
+                </div>
+                <div class="border-input-group">
+                  <label for="border-bottom">下</label>
+                  <input type="number" id="border-bottom" class="border-input" value="0" min="0" max="500">
+                </div>
+                <div class="border-input-group">
+                  <label for="border-left">左</label>
+                  <input type="number" id="border-left" class="border-input" value="0" min="0" max="500">
+                </div>
+              </div>
+            </div>
+            <!-- Shadow Toggle -->
+            <div class="advanced-group">
+              <label class="toggle-label">
+                <input type="checkbox" id="shadow-toggle" checked>
+                <span class="toggle-text">导出时添加画框阴影</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Export Section -->
+        <section class="panel-section export-section">
+          <button id="export-btn" class="export-btn" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>导出图片</span>
+          </button>
+        </section>
+      </aside>
+
+      <!-- Preview Area -->
+      <section class="preview-area">
+        <div id="preview-placeholder" class="preview-placeholder">
+          <svg class="preview-placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+          <p class="preview-placeholder-text">上传图片，自动添加完美边框</p>
+        </div>
+        <canvas id="preview-canvas" style="display: none;"></canvas>
+      </section>
+    </main>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="scripts/main.js"></script>
+</body>
+
+</html>
