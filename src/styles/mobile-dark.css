@@ -1,0 +1,523 @@
+/*
+ * Mobile Dark Theme - VSCO Style
+ * Picture Border App V1.3
+ * 
+ * Design Philosophy:
+ * - Deep dark background (#1A1A1A)
+ * - White as accent/emphasis
+ * - Photo is the hero
+ * - Controls are secondary
+ */
+
+/* ========================================
+   Dark Theme Variables (Override)
+   ======================================== */
+
+:root {
+    /* Override to dark theme */
+    --color-background: #121212;
+    --color-surface: #1A1A1A;
+    --color-surface-elevated: #2A2A2A;
+
+    /* Text colors - inverted */
+    --color-text-primary: #FFFFFF;
+    --color-text-secondary: #B0B0B0;
+    --color-text-muted: #666666;
+
+    /* Accent - White for premium feel */
+    --color-accent: #FFFFFF;
+    --color-accent-hover: #E0E0E0;
+    --color-accent-light: rgba(255, 255, 255, 0.1);
+
+    /* Borders */
+    --color-border: #333333;
+    --color-border-hover: #444444;
+
+    /* Layout - Mobile first */
+    --header-height: 56px;
+    --sidebar-width: 100%;
+    --control-panel-height: auto;
+    --safe-area-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+/* ========================================
+   Mobile Layout - Single Screen Design
+   ======================================== */
+
+/* Hide desktop layout on mobile */
+@media (max-width: 768px) {
+
+    /* Full viewport layout */
+    .app-container {
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .app-layout {
+        flex: 1;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    /* Compact header with shadow button */
+    .header {
+        padding: var(--space-2) var(--space-4);
+        background: var(--color-surface);
+        border-bottom: 1px solid var(--color-border);
+        flex-shrink: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header .logo {
+        font-size: var(--text-base);
+    }
+
+    .header .version-tag,
+    .header .tagline {
+        display: none;
+    }
+
+    /* Header shadow button */
+    .header-shadow-btn {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        color: var(--color-text-muted);
+        cursor: pointer;
+        transition: all var(--transition-fast);
+    }
+
+    .header-shadow-btn.active {
+        background: var(--color-accent-light);
+        border-color: var(--color-accent);
+        color: var(--color-accent);
+    }
+
+    .header-shadow-btn:active {
+        transform: scale(0.9);
+    }
+
+    /* Preview area - takes available space */
+    .preview-area {
+        flex: 1;
+        min-height: 0;
+        padding: var(--space-3);
+        background: var(--color-background);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .preview-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #preview-canvas {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    /* Side panel becomes compact bottom bar */
+    .side-panel {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: none;
+        overflow: visible;
+        background: var(--color-surface);
+        z-index: var(--z-sticky);
+        padding: var(--space-3) var(--space-4);
+        padding-bottom: calc(var(--space-3) + var(--safe-area-bottom));
+        border-top: 1px solid var(--color-border);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    /* Hide non-essential sections on mobile */
+    .panel-section:not(.ratio-section):not(.breathing-section):not(.export-section) {
+        display: none;
+    }
+
+    /* Hide desktop-only elements */
+    .desktop-only {
+        display: none !important;
+    }
+
+    /* Compact section styling */
+    .panel-section {
+        padding: 0;
+        background: none;
+        border: none;
+    }
+
+    .section-title {
+        display: none;
+    }
+
+    /* Ratio buttons - horizontal row */
+    .ratio-section {
+        order: 1;
+    }
+
+    .ratio-grid {
+        display: flex;
+        justify-content: center;
+        gap: var(--space-2);
+    }
+
+    .ratio-btn {
+        min-height: 44px;
+        min-width: 60px;
+        flex: 1;
+        max-width: 80px;
+    }
+
+    /* Slider - compact */
+    .breathing-section {
+        order: 2;
+    }
+
+    .breathing-control {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+    }
+
+    .slider-labels,
+    .breathing-section .section-title {
+        display: none;
+    }
+
+    .breathing-slider {
+        flex: 1;
+    }
+
+    #breathing-value {
+        display: none;
+        /* Hide value label on mobile */
+    }
+
+    /* Shadow toggle section */
+    .shadow-section {
+        order: 2;
+        display: flex !important;
+        justify-content: center;
+    }
+
+    .shadow-toggle-btn {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-2) var(--space-4);
+        background: var(--color-surface-elevated);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-full);
+        color: var(--color-text-muted);
+        font-size: var(--text-sm);
+        cursor: pointer;
+        transition: all var(--transition-fast);
+    }
+
+    .shadow-toggle-btn.active {
+        background: var(--color-accent-light);
+        border-color: var(--color-accent);
+        color: var(--color-accent);
+    }
+
+    .shadow-toggle-btn:active {
+        transform: scale(0.95);
+    }
+
+    .shadow-label {
+        font-weight: var(--font-medium);
+    }
+
+    /* Slider on same row - reorder */
+    .breathing-section {
+        order: 1;
+    }
+
+    /* Export button */
+    .export-section {
+        order: 3;
+    }
+
+    .export-btn {
+        width: 100%;
+        padding: var(--space-3);
+        font-size: var(--text-base);
+        background: var(--color-accent);
+        color: var(--color-background);
+        border: none;
+        border-radius: var(--radius-lg);
+        font-weight: var(--font-semibold);
+    }
+
+    /* Hide upload section when image is loaded */
+    .upload-section {
+        display: none !important;
+    }
+
+    /* Advanced options hidden on mobile */
+    .advanced-section {
+        display: none !important;
+    }
+
+    /* Placeholder becomes tap-to-upload */
+    .preview-placeholder {
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-8);
+        background: var(--color-surface);
+        border-radius: var(--radius-lg);
+        border: 2px dashed var(--color-border);
+    }
+
+    .placeholder-text {
+        font-size: var(--text-sm);
+        color: var(--color-text-muted);
+        text-align: center;
+    }
+}
+
+/* ========================================
+   Dark Theme Base
+   ======================================== */
+
+body {
+    background: var(--color-background);
+    color: var(--color-text-primary);
+}
+
+.header {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+}
+
+.side-panel {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+}
+
+.panel-section {
+    background: var(--color-surface-elevated);
+    border-color: var(--color-border);
+}
+
+.section-title {
+    color: var(--color-text-secondary);
+}
+
+/* ========================================
+   Touch-Optimized Controls
+   ======================================== */
+
+/* Larger touch targets */
+.ratio-btn {
+    min-height: 56px;
+    min-width: 56px;
+    background: var(--color-surface-elevated);
+    border: 2px solid var(--color-border);
+    color: var(--color-text-secondary);
+}
+
+.ratio-btn.active {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: var(--color-accent-light);
+}
+
+.ratio-btn:active {
+    transform: scale(0.95);
+}
+
+/* Slider optimization */
+.breathing-slider {
+    height: 8px;
+    background: var(--color-border);
+}
+
+.breathing-slider::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+    background: var(--color-accent);
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Export button - Full width on mobile */
+@media (max-width: 768px) {
+    .export-btn {
+        width: 100%;
+        padding: var(--space-4);
+        font-size: var(--text-base);
+        background: var(--color-accent);
+        color: var(--color-background);
+        border: none;
+        border-radius: var(--radius-lg);
+        font-weight: var(--font-semibold);
+    }
+
+    .export-btn:active {
+        transform: scale(0.98);
+        background: var(--color-accent-hover);
+    }
+}
+
+/* ========================================
+   Upload Zone - Dark Style
+   ======================================== */
+
+.upload-zone {
+    background: var(--color-surface-elevated);
+    border: 2px dashed var(--color-border);
+    color: var(--color-text-secondary);
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+    border-color: var(--color-accent);
+    background: var(--color-accent-light);
+}
+
+.upload-zone.has-image {
+    border-style: solid;
+    border-color: var(--color-border);
+}
+
+/* ========================================
+   Color Buttons - Dark Style
+   ======================================== */
+
+.color-btn {
+    border: 2px solid var(--color-border);
+}
+
+.color-btn.active {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px var(--color-accent-light);
+}
+
+/* ========================================
+   Advanced Options - Dark Style
+   ======================================== */
+
+.advanced-toggle {
+    background: var(--color-surface-elevated);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+}
+
+.advanced-options {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+}
+
+.border-input {
+    background: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+}
+
+/* ========================================
+   Toast Notifications - Dark Style
+   ======================================== */
+
+.toast {
+    background: var(--color-surface-elevated);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+}
+
+.toast.success {
+    border-left: 3px solid var(--color-success);
+}
+
+.toast.error {
+    border-left: 3px solid var(--color-error);
+}
+
+/* ========================================
+   Preview Canvas - Centered
+   ======================================== */
+
+.preview-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-background);
+}
+
+#preview-canvas {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ========================================
+   Placeholder - Dark Style
+   ======================================== */
+
+.preview-placeholder {
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+}
+
+.placeholder-icon {
+    color: var(--color-text-muted);
+}
+
+/* ========================================
+   Toggle Label - Dark Style
+   ======================================== */
+
+.toggle-label {
+    color: var(--color-text-secondary);
+}
+
+.toggle-text {
+    color: var(--color-text-secondary);
+}
+
+/* ========================================
+   Scrollbar - Dark Style
+   ======================================== */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-border-hover);
+}

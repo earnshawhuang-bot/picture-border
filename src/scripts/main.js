@@ -154,6 +154,8 @@ function attachEventListeners() {
     elements.fileInput.addEventListener('change', handleFileSelect);
     elements.uploadZone.addEventListener('click', () => elements.fileInput.click());
 
+    // Note: previewPlaceholder click is handled via onclick in HTML
+
     // Drag and drop
     elements.uploadZone.addEventListener('dragover', handleDragOver);
     elements.uploadZone.addEventListener('dragleave', handleDragLeave);
@@ -197,6 +199,19 @@ function attachEventListeners() {
     borderInputs.forEach(input => {
         input.addEventListener('input', debounce(handleBorderInputChange, 100));
     });
+
+    // Shadow toggle button (mobile)
+    const shadowBtn = document.getElementById('shadow-btn');
+    if (shadowBtn) {
+        shadowBtn.addEventListener('click', () => {
+            shadowBtn.classList.toggle('active');
+            // Sync with the checkbox in advanced options
+            const shadowToggle = document.getElementById('shadow-toggle');
+            if (shadowToggle) {
+                shadowToggle.checked = shadowBtn.classList.contains('active');
+            }
+        });
+    }
 
     // Export
     elements.exportBtn.addEventListener('click', handleExport);
@@ -504,9 +519,11 @@ async function handleExport() {
         // Validate borders
         const validBorders = validateBorders(state.borders);
 
-        // Check shadow toggle
+        // Check shadow toggle (checkbox or mobile button)
         const shadowToggle = document.getElementById('shadow-toggle');
-        const addShadow = shadowToggle ? shadowToggle.checked : true;
+        const shadowBtn = document.getElementById('shadow-btn');
+        const addShadow = shadowToggle ? shadowToggle.checked :
+            (shadowBtn ? shadowBtn.classList.contains('active') : true);
 
         // Export
         await exportImage(state.originalImage, {

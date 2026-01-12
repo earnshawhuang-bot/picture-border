@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Picture Border</string>
+    <string name="title_activity_main">Picture Border</string>
+    <string name="package_name">com.pictureborder.app</string>
+    <string name="custom_url_scheme">com.pictureborder.app</string>
+</resources>
